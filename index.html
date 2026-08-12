@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#17130f">
+  <meta name="description" content="传统食材制作空间互动数字展馆">
+  <link rel="icon" href="data:,">
+  <title>食艺空间 · 互动数字展馆</title>
+</head>
+<body>
+<div id="app">
+  <canvas id="scene" aria-label="可交互传统食材制作空间"></canvas>
+  <div class="hover-hint" id="hoverHint" role="status" hidden></div>
+  <div class="utensil-markers" id="utensilMarkers" aria-label="可选厨房器具" hidden></div>
+  <div class="work-step-marker" id="workStepMarker" role="group" aria-label="当前工具操作" hidden>
+    <span>当前工序</span>
+    <strong id="workStepTitle"></strong>
+    <small id="workStepTool"></small>
+    <button id="workStepAction" type="button"></button>
+  </div>
+  <div class="loading" id="loading" role="status">
+    <div class="loading-mark">食</div>
+    <div><strong>正在进入传统食材工坊</strong><span id="progress">准备场景…</span></div>
+  </div>
+
+  <header class="topbar">
+    <div class="brand"><span>食艺空间</span><small>唐代饮食互动数字展</small></div>
+    <div class="actions">
+      <button id="roofBtn" class="button ghost" type="button" aria-pressed="false">显示屋顶</button>
+      <button id="labelsBtn" class="button ghost" type="button" aria-pressed="true">隐藏模型标牌</button>
+      <button id="overviewBtn" class="button ghost" type="button">全景视角</button>
+      <button id="cookBtn" class="button ghost" type="button">开始做菜</button>
+      <button id="walkBtn" class="button primary" type="button">进入漫游</button>
+    </div>
+  </header>
+
+  <aside class="guide" id="guide">
+    <div class="guide-head">
+      <span class="eyebrow">场景导览</span>
+      <button id="guideToggle" class="panel-toggle" type="button" aria-expanded="true">收起</button>
+    </div>
+    <h1>传统食材制作空间</h1>
+    <p>拖动旋转，滚轮缩放；点击桌上的食材查看说明。</p>
+    <div class="hotspots" aria-label="导览热点">
+      <button type="button" data-view="table"><span>01</span>食材长桌</button>
+      <button type="button" data-view="workshop"><span>02</span>制作工坊</button>
+      <button type="button" data-view="overview"><span>03</span>建筑全景</button>
+    </div>
+  </aside>
+
+  <aside class="detail" id="detail" aria-live="polite" hidden>
+    <button id="closeDetail" class="close" type="button" aria-label="关闭说明">×</button>
+    <span class="eyebrow" id="detailType">食材档案</span>
+    <h2 id="detailTitle">小麦粉</h2>
+    <div class="evidence" id="detailEvidence">唐代史料背景</div>
+    <div class="detail-gallery" id="detailGallery" hidden></div>
+    <p id="detailText"></p>
+    <div class="detail-meta"><span>历史说明</span><strong id="detailHistory"></strong></div>
+    <a id="detailSource" class="source-link" href="#" target="_blank" rel="noreferrer" hidden>查看资料来源 ↗</a>
+  </aside>
+
+  <aside class="cook-panel" id="cookPanel" aria-live="polite" hidden>
+    <div class="cook-head">
+      <div><h2 id="cookTitle">由你决定怎么做</h2></div>
+      <div class="panel-head-actions">
+        <button id="cookPanelToggle" class="panel-toggle" type="button" aria-expanded="true">收起</button>
+        <button id="closeCook" class="close" type="button" aria-label="退出做菜">×</button>
+      </div>
+    </div>
+    <p class="cook-intro">先选择一道料理目标。系统会告诉你需要什么、下一步去哪里以及应当使用哪件器具。</p>
+    <section class="goal-picker" id="goalPicker">
+      <span class="cook-label">选择料理目标</span>
+      <div class="goal-options">
+        <button type="button" data-guide="hubing"><strong>胡饼</strong><small>和面、擀制、撒胡麻、烤熟</small></button>
+        <button type="button" data-guide="biluo"><strong>毕罗</strong><small>包入馅料后，自选蒸制或烤制</small></button>
+        <button type="button" data-guide="sushan"><strong>玫瑰蜜酥山</strong><small>软化乳脂、塑形、撒花瓣、冰镇</small></button>
+        <button type="button" data-guide="huaiyeLengtao"><strong>槐叶冷淘</strong><small>槐叶汁和面 · 煮熟后冷水淘洗</small></button>
+        <button type="button" data-guide="longfenggao"><strong>水晶龙凤糕</strong><small>枣与稻米 · 压纹后蒸制</small></button>
+        <button type="button" data-guide="guangmingXiazhi"><strong>光明虾炙</strong><small>鲜虾整备 · 穿签炙烤</small></button>
+        <button type="button" data-guide="congcuJi"><strong>葱醋鸡</strong><small>葱醋调味 · 入笼蒸制</small></button>
+      </div>
+    </section>
+    <section class="guided-recipe" id="guidedRecipe" hidden>
+      <div class="guided-head">
+        <div><span class="cook-label">当前目标</span><strong id="guidedTitle"></strong></div>
+        <button type="button" id="changeGuide">更换料理</button>
+      </div>
+      <div class="recipe-evidence">
+        <p><span>材料</span><strong id="guidedMaterials"></strong></p>
+        <p id="guidedHistory"></p>
+        <a id="guidedSource" href="#" target="_blank" rel="noreferrer">查看文献依据 ↗</a>
+      </div>
+      <div class="guide-progress" id="guideProgress"></div>
+      <div class="next-step" id="nextStepText"></div>
+      <button class="next-step-action" id="nextStepAction" type="button" hidden></button>
+    </section>
+    <div class="cook-nav">
+      <button type="button" data-cook-view="table">去长桌选食材</button>
+      <button type="button" data-cook-view="workshop">去灶间选器具</button>
+    </div>
+    <button id="walkCookBtn" class="immersive-entry" type="button" disabled>
+      <span>沉浸模式</span>
+      <strong>进入漫游做菜</strong>
+      <small>鼠标悬停寻找食材与器具，左键直接完成当前步骤</small>
+    </button>
+    <div class="cook-section">
+      <span class="cook-label">你的食材篮</span>
+      <div class="ingredient-progress" id="ingredientProgress"><span class="empty-state">尚未选择食材</span></div>
+    </div>
+    <div class="cook-section utensil-state">
+      <span class="cook-label">当前器具</span>
+      <strong id="selectedUtensil">尚未选择器具</strong>
+      <small id="utensilHint">前往灶间后，点击画面中的金色器具名称标记</small>
+    </div>
+    <div class="cook-section" id="methodSection" hidden>
+      <span class="cook-label">你想怎么处理</span>
+      <div class="method-grid" id="methodGrid">
+        <button type="button" data-method="mix">和面</button>
+        <button type="button" data-method="flatten">擀压成形</button>
+        <button type="button" data-method="fill">包入馅料</button>
+        <button type="button" data-method="scatter">撒胡麻</button>
+        <button type="button" data-method="bake">烤制</button>
+        <button type="button" data-method="steam">蒸制</button>
+        <button type="button" data-method="soften">加热软化</button>
+        <button type="button" data-method="shape">堆叠塑形</button>
+        <button type="button" data-method="chill">冰镇</button>
+        <button type="button" data-method="garnish">撒食用花瓣</button>
+        <button type="button" data-method="fry">酥脂炸制</button>
+        <button type="button" data-method="drizzle">淋蜜</button>
+        <button type="button" data-method="blanchLeaves">烫取槐叶汁</button>
+        <button type="button" data-method="leafMix">以槐叶汁和面</button>
+        <button type="button" data-method="cutNoodles">切成冷淘面</button>
+        <button type="button" data-method="boilNoodles">入鼎煮熟</button>
+        <button type="button" data-method="coolNoodles">冷水淘洗</button>
+        <button type="button" data-method="soakRice">浸润稻米</button>
+        <button type="button" data-method="grindRice">碾压米料</button>
+        <button type="button" data-method="addJujube">拌入碎枣</button>
+        <button type="button" data-method="pressPattern">压制花纹</button>
+        <button type="button" data-method="steamRiceCake">蒸制枣米糕</button>
+        <button type="button" data-method="cleanShrimp">清理鲜虾</button>
+        <button type="button" data-method="skewerShrimp">穿签排虾</button>
+        <button type="button" data-method="grillShrimp">炙烤鲜虾</button>
+        <button type="button" data-method="prepareChicken">斩切鸡肉</button>
+        <button type="button" data-method="seasonCongCu">拌入葱醋</button>
+        <button type="button" data-method="steamCongCu">入笼蒸鸡</button>
+      </div>
+    </div>
+    <div class="cook-instruction" id="cookInstruction">先自由选择一种或多种食材。</div>
+    <div class="action-log" id="actionLog" hidden></div>
+    <section class="result-card" id="resultCard" hidden>
+      <img id="resultImage" alt="">
+      <div class="result-card-copy">
+        <span>依据文献描述的数字复原图</span>
+        <strong id="resultTitle"></strong>
+        <p id="resultDescription"></p>
+      </div>
+    </section>
+    <button id="finishCooking" class="button primary cook-action" type="button" disabled>查看我的成品</button>
+    <button id="resetCooking" class="text-action" type="button">重新开始本料理</button>
+  </aside>
+
+  <div class="cooking-animation-status" id="cookingAnimationStatus" role="status" hidden>
+    <span></span><strong id="cookingAnimationLabel"></strong>
+  </div>
+
+  <div class="walk-hud" id="walkHud" hidden>
+    <section class="walk-cook-card" id="walkCookCard" hidden>
+      <div class="walk-cook-head">
+        <span>漫游做菜</span>
+        <div class="walk-head-actions">
+          <small id="walkProgress"></small>
+          <button id="walkPanelToggle" class="panel-toggle" type="button" aria-expanded="true">收起</button>
+        </div>
+      </div>
+      <strong id="walkRecipe"></strong>
+      <p id="walkStep"></p>
+      <small id="walkInstruction"></small>
+      <div class="walk-ingredient-checklist" id="walkIngredientChecklist" hidden></div>
+      <button class="walk-finish-action" id="walkFinishAction" type="button" hidden>在餐厅桌展示成品</button>
+      <div class="walk-result-preview" id="walkResultPreview" hidden>
+        <img id="walkResultImage" alt="">
+        <div><span>制作完成</span><strong id="walkResultTitle"></strong><small>3D 成品已放置在餐厅桌上</small></div>
+      </div>
+    </section>
+    <div class="walk-target" id="walkTarget" hidden></div>
+    <div class="walk-tip" id="walkTip"><kbd>W A S D</kbd> 移动　<kbd>鼠标</kbd> 环顾　<kbd>左键</kbd> 查看　<kbd>Esc</kbd> 退出</div>
+    <div class="mobile-move-controls" id="mobileMoveControls" aria-label="触控移动方向">
+      <button type="button" data-move-key="KeyW" aria-label="向前移动">↑</button>
+      <button type="button" data-move-key="KeyA" aria-label="向左移动">←</button>
+      <button type="button" data-move-key="KeyS" aria-label="向后移动">↓</button>
+      <button type="button" data-move-key="KeyD" aria-label="向右移动">→</button>
+    </div>
+  </div>
+
+  <div class="status" id="status"><span class="dot"></span><span id="statusText">场景加载中</span></div>
+</div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,293 @@
+:root { color-scheme: dark; font-family: "Microsoft YaHei UI", "Microsoft YaHei", system-ui, sans-serif; color: #f6eddd; background: #c9baa2; --gold: #e7bb72; --panel: rgba(24,18,13,.88); --line: rgba(238,210,165,.2); }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body, #app { width: 100%; height: 100%; margin: 0; overflow: hidden; overscroll-behavior: none; }
+body { background: #c9baa2; }
+button { font: inherit; }
+.panel-toggle { min-width: 48px; padding: 5px 9px; border: 1px solid rgba(231,187,114,.34); border-radius: 999px; color: #e8c889; background: rgba(224,181,111,.08); cursor: pointer; pointer-events: auto; font-size: 10px; line-height: 1.2; transition: .18s ease; }
+.panel-toggle:hover { color: #fff1d3; border-color: rgba(242,202,133,.7); background: rgba(224,181,111,.16); }
+#scene { width: 100%; height: 100%; display: block; outline: none; touch-action: none; background:
+  radial-gradient(circle at 72% 12%, rgba(255,244,207,.95) 0%, rgba(255,239,198,.45) 19%, transparent 42%),
+  linear-gradient(180deg, #b9c9c5 0%, #cbd0bd 30%, #ddcba9 64%, #bea181 100%);
+}
+
+.topbar { position: fixed; inset: 0 0 auto; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 18px 24px 32px; background: linear-gradient(180deg, rgba(12,9,7,.92) 0%, rgba(12,9,7,.52) 58%, transparent 100%); pointer-events: none; }
+.brand, .actions { pointer-events: auto; }
+.brand span { display: block; font: 600 22px "Songti SC", "SimSun", serif; letter-spacing: .18em; text-shadow: 0 2px 18px rgba(0,0,0,.5); }
+.brand small { display: block; margin-top: 4px; color: #c7b79e; font-size: 10px; letter-spacing: .16em; }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.button { min-height: 40px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; color: #f6eddd; background: rgba(27,20,14,.76); box-shadow: inset 0 1px rgba(255,255,255,.04), 0 8px 26px rgba(0,0,0,.16); backdrop-filter: blur(14px); cursor: pointer; transition: border-color .2s ease, background .2s ease, transform .2s ease; }
+.button:hover { border-color: rgba(239,203,143,.62); background: rgba(57,39,22,.84); transform: translateY(-1px); }
+.hover-hint { position: fixed; z-index: 12; max-width: 230px; padding: 8px 11px; border: 1px solid rgba(224,181,111,.5); border-radius: 8px; color: #fff2d9; background: rgba(25,19,14,.92); box-shadow: 0 8px 24px rgba(0,0,0,.3); pointer-events: none; font-size: 12px; transform: translate(14px, 14px); }
+.utensil-markers { position: fixed; inset: 0; z-index: 7; pointer-events: none; }
+.utensil-marker { position: absolute; display: flex; align-items: center; gap: 7px; min-height: 34px; padding: 6px 11px 6px 8px; border: 1px solid rgba(242,194,111,.8); border-radius: 999px; color: #fff1d3; background: rgba(32,23,14,.9); box-shadow: 0 5px 18px rgba(0,0,0,.35); cursor: pointer; pointer-events: auto; transform: translate(-50%, -50%); transition: border-color .16s, background .16s, transform .16s; }
+.utensil-marker::before { content: ""; width: 10px; height: 10px; flex: 0 0 auto; border: 2px solid #ffe0a0; border-radius: 50%; background: #d59639; box-shadow: 0 0 0 5px rgba(224,181,111,.18), 0 0 16px rgba(255,200,105,.8); }
+.utensil-marker:hover { border-color: #ffe1a8; background: rgba(83,53,21,.96); transform: translate(-50%, -50%) scale(1.06); }
+.utensil-marker.selected { color: #21170c; background: #e0b56f; border-color: #ffe0a6; }
+.utensil-marker.selected::before { background: #442b0e; border-color: #fff2d4; }
+.utensil-marker small { font-size: 11px; white-space: nowrap; }
+.work-step-marker { position: fixed; z-index: 10; min-width: 154px; max-width: 200px; padding: 10px 12px; border: 1px solid rgba(255,210,132,.82); border-radius: 10px; color: #fff0d3; background: rgba(42,27,14,.96); box-shadow: 0 8px 28px rgba(0,0,0,.38), 0 0 22px rgba(232,177,91,.18); pointer-events: auto; transform: translate(18px, calc(-100% - 20px)); }
+.work-step-marker::after { content: ""; position: absolute; left: 17px; bottom: -15px; width: 1px; height: 15px; background: #e3b568; }
+.work-step-marker span, .work-step-marker strong, .work-step-marker small { display: block; }
+.work-step-marker span { color: #c79f63; font-size: 8px; letter-spacing: .14em; }
+.work-step-marker strong { margin-top: 3px; font: 500 14px "Songti SC", "SimSun", serif; }
+.work-step-marker small { margin-top: 3px; color: #a99b87; font-size: 9px; }
+.work-step-marker button { width: 100%; margin-top: 9px; padding: 8px 10px; border: 1px solid #f1c77e; border-radius: 7px; color: #25180c; background: #e3b568; cursor: pointer; font-size: 11px; font-weight: 600; }
+.work-step-marker button:hover { background: #f0ca87; transform: translateY(-1px); }
+.work-step-marker button:active { transform: translateY(0); }
+.button.primary { color: #21170c; border-color: #e0b56f; background: #e0b56f; font-weight: 500; }
+
+.guide { position: fixed; z-index: 4; left: 24px; bottom: 24px; width: min(350px, calc(100vw - 48px)); padding: 20px; border: 1px solid var(--line); border-radius: 20px; background: linear-gradient(145deg, rgba(38,28,19,.86), rgba(20,15,11,.78)); backdrop-filter: blur(18px) saturate(1.12); box-shadow: 0 20px 60px rgba(0,0,0,.34); }
+.guide-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.guide.collapsed { width: 150px; padding: 12px 14px; }
+.guide.collapsed > :not(.guide-head) { display: none; }
+.eyebrow { color: #d5aa66; font-size: 11px; letter-spacing: .18em; }
+h1, h2 { font-family: "Songti SC", "SimSun", serif; font-weight: 600; }
+.guide h1 { margin: 8px 0 7px; font-size: 25px; }
+.guide p, .detail p { margin: 0; color: #c6bbaa; font-size: 13px; line-height: 1.75; }
+.hotspots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 17px; }
+.hotspots button { padding: 10px 5px; border: 0; border-radius: 10px; color: #d9cdbb; background: rgba(255,255,255,.055); cursor: pointer; font-size: 12px; }
+.hotspots button:hover { background: rgba(224,181,111,.16); color: #fff3dd; }
+.hotspots span { display: block; margin-bottom: 3px; color: #d5aa66; font-size: 10px; }
+
+.detail { position: fixed; z-index: 8; right: 28px; top: 94px; width: min(390px, calc(100vw - 56px)); max-height: calc(100vh - 122px); overflow-y: auto; padding: 24px; border: 1px solid rgba(235,215,181,.22); border-radius: 18px; background: rgba(24,19,14,.92); backdrop-filter: blur(18px); box-shadow: 0 20px 70px rgba(0,0,0,.4); }
+.detail h2 { margin: 8px 0 12px; font-size: 27px; }
+.close { position: absolute; top: 10px; right: 12px; width: 32px; height: 32px; border: 0; color: #cbbda9; background: transparent; cursor: pointer; font-size: 25px; }
+.detail-meta { margin-top: 18px; padding-top: 15px; border-top: 1px solid rgba(235,215,181,.14); }
+.detail-meta span, .detail-meta strong { display: block; font-size: 11px; }
+.detail-meta span { color: #9f917f; margin-bottom: 5px; }
+.detail-meta strong { color: #d9c9af; font-weight: 400; }
+.evidence { display: inline-flex; margin: -4px 0 14px; padding: 4px 8px; border: 1px solid rgba(213,170,102,.28); border-radius: 999px; color: #dfbc84; background: rgba(213,170,102,.08); font-size: 10px; letter-spacing: .08em; }
+.detail-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0 0 15px; }
+.detail-gallery.single { grid-template-columns: 1fr; }
+.detail-gallery figure { min-width: 0; margin: 0; cursor: pointer; }
+.detail-gallery img { display: block; width: 100%; height: 112px; object-fit: cover; border-radius: 10px; background: #2b241d; }
+.detail-gallery.single img { height: 190px; }
+.detail-gallery figcaption { margin-top: 5px; color: #9b8d7b; font-size: 9px; line-height: 1.4; }
+.source-link { display: inline-block; margin-top: 14px; color: #e0b56f; font-size: 11px; text-decoration: none; }
+.source-link:hover { text-decoration: underline; }
+
+.cook-panel { position: fixed; z-index: 9; left: 24px; top: 86px; width: min(420px, calc(100vw - 48px)); max-height: calc(100vh - 110px); overflow-y: auto; padding: 20px; border: 1px solid var(--line); border-radius: 20px; background: linear-gradient(160deg, rgba(37,27,18,.96), rgba(19,14,10,.94)); backdrop-filter: blur(20px) saturate(1.12); box-shadow: 0 24px 80px rgba(0,0,0,.48); scrollbar-width: thin; scrollbar-color: rgba(224,181,111,.4) transparent; }
+.cook-panel::-webkit-scrollbar { width: 6px; }
+.cook-panel::-webkit-scrollbar-track { background: transparent; }
+.cook-panel::-webkit-scrollbar-thumb { border-radius: 999px; background: rgba(224,181,111,.38); }
+.cook-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.panel-head-actions, .walk-head-actions { display: flex; align-items: center; gap: 7px; }
+.cook-head h2 { margin: 7px 0 16px; font-size: 24px; }
+.cook-head .close { position: static; flex: 0 0 auto; }
+.cook-panel.collapsed { width: 220px; max-height: none; overflow: hidden; padding: 12px 14px; }
+.cook-panel.collapsed > :not(.cook-head) { display: none; }
+.cook-panel.collapsed .cook-head { align-items: center; }
+.cook-panel.collapsed .cook-head h2 { margin: 0; overflow: hidden; font-size: 15px; text-overflow: ellipsis; white-space: nowrap; }
+.cook-panel.collapsed .close { display: none; }
+.recipe-choices { display: grid; gap: 8px; }
+.recipe-choices button { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; padding: 14px; border: 1px solid rgba(235,215,181,.12); border-radius: 12px; color: #eadfce; background: rgba(255,255,255,.045); text-align: left; cursor: pointer; }
+.recipe-choices button:hover { border-color: rgba(224,181,111,.48); background: rgba(224,181,111,.1); }
+.recipe-choices strong { font: 500 17px "Songti SC", "SimSun", serif; }
+.recipe-choices span { color: #e0b56f; font-size: 11px; letter-spacing: .1em; }
+.recipe-choices small { grid-column: 1 / -1; color: #a99c89; font-size: 11px; }
+.cook-intro { margin: 0 0 14px; color: #bbae9c; font-size: 12px; line-height: 1.7; }
+.goal-picker { margin-bottom: 15px; }
+.goal-options { display: grid; gap: 7px; }
+.goal-options button { display: grid; gap: 3px; padding: 11px 12px; border: 1px solid rgba(224,181,111,.2); border-radius: 10px; color: #eadfce; background: rgba(224,181,111,.055); text-align: left; cursor: pointer; }
+.goal-options button:hover { border-color: rgba(224,181,111,.58); background: rgba(224,181,111,.12); }
+.goal-options strong { color: #efc984; font-family: "Songti SC", "SimSun", serif; font-size: 15px; }
+.goal-options small { color: #9f9280; font-size: 10px; }
+.guided-recipe { margin: 0 0 15px; padding: 12px; border: 1px solid rgba(224,181,111,.28); border-radius: 12px; background: rgba(224,181,111,.06); }
+.guided-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.guided-head .cook-label { margin-bottom: 3px; }
+.guided-head strong { color: #f0c887; font: 500 17px "Songti SC", "SimSun", serif; }
+.guided-head button { padding: 4px 7px; border: 0; color: #aa9b87; background: transparent; cursor: pointer; font-size: 9px; }
+.recipe-evidence { margin-top: 10px; padding: 9px 10px; border-radius: 8px; color: #a99b87; background: rgba(12,9,6,.24); font-size: 9px; line-height: 1.55; }
+.recipe-evidence p { margin: 0; }
+.recipe-evidence p + p { margin-top: 5px; }
+.recipe-evidence span { margin-right: 7px; color: #c69e61; letter-spacing: .08em; }
+.recipe-evidence strong { color: #ded0bb; font-weight: 500; }
+.recipe-evidence a { display: inline-block; margin-top: 6px; color: #dcb06b; text-decoration: none; }
+.recipe-evidence a:hover { text-decoration: underline; }
+.guide-progress { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 9px; margin-top: 11px; }
+.guide-step { display: grid; grid-template-columns: 19px 1fr; gap: 7px; align-items: start; color: #867969; font-size: 10px; line-height: 1.45; }
+.guide-step::before { content: attr(data-step); display: grid; place-items: center; width: 17px; height: 17px; border: 1px solid rgba(235,215,181,.22); border-radius: 50%; font-size: 8px; }
+.guide-step.done { color: #b6a892; }
+.guide-step.done::before { content: "✓"; color: #2a1d0e; border-color: #d9ae6b; background: #d9ae6b; }
+.guide-step.current { color: #ffe0a7; }
+.guide-step.current::before { border-color: #f0c887; box-shadow: 0 0 0 4px rgba(224,181,111,.12); }
+.next-step { margin-top: 11px; padding-top: 10px; border-top: 1px solid rgba(235,215,181,.13); color: #f0d7aa; font-size: 11px; line-height: 1.6; }
+.next-step-action { width: 100%; margin-top: 8px; padding: 8px; border: 1px solid rgba(224,181,111,.55); border-radius: 8px; color: #25190d; background: #dcb06b; cursor: pointer; font-size: 10px; }
+.cook-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-bottom: 15px; }
+.cook-nav button { padding: 9px; border: 1px solid rgba(224,181,111,.22); border-radius: 9px; color: #d9cbb6; background: rgba(224,181,111,.07); cursor: pointer; font-size: 11px; }
+.cook-nav button:hover { border-color: rgba(224,181,111,.55); }
+.immersive-entry { display: grid; grid-template-columns: 1fr auto; width: 100%; margin: -4px 0 15px; padding: 12px 14px; border: 1px solid rgba(236,190,112,.48); border-radius: 12px; color: #f7e6c5; background: linear-gradient(135deg, rgba(126,79,29,.42), rgba(74,45,20,.2)); text-align: left; cursor: pointer; transition: .2s ease; }
+.immersive-entry span { color: #d7aa66; font-size: 9px; letter-spacing: .15em; }
+.immersive-entry strong { grid-row: 2; margin-top: 2px; font: 500 15px "Songti SC", "SimSun", serif; }
+.immersive-entry small { grid-column: 1 / -1; margin-top: 4px; color: #ab9c87; font-size: 9px; }
+.immersive-entry::after { content: "进入 →"; grid-column: 2; grid-row: 1 / 3; align-self: center; color: #efc87e; font-size: 11px; }
+.immersive-entry:hover:not(:disabled) { border-color: #efc87e; background: linear-gradient(135deg, rgba(151,94,31,.52), rgba(76,45,19,.3)); transform: translateY(-1px); }
+.immersive-entry:disabled { opacity: .38; cursor: not-allowed; }
+.cook-section { margin: 0 0 14px; padding-top: 12px; border-top: 1px solid rgba(235,215,181,.11); }
+.cook-label { display: block; margin-bottom: 8px; color: #a99b88; font-size: 10px; letter-spacing: .1em; }
+.empty-state { color: #74695d; font-size: 10px; }
+.utensil-state strong, .utensil-state small { display: block; }
+.utensil-state strong { color: #efc984; font: 500 16px "Songti SC", "SimSun", serif; }
+.utensil-state small { margin-top: 4px; color: #887b6c; font-size: 9px; line-height: 1.5; }
+.ingredient-progress { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.ingredient-chip { padding: 6px 9px; border: 1px solid rgba(235,215,181,.15); border-radius: 999px; color: #9f9382; font-size: 10px; }
+.ingredient-chip.done { border-color: rgba(224,181,111,.55); color: #f0ca8d; background: rgba(224,181,111,.12); }
+.ingredient-chip.done::before { content: "✓ "; }
+.cook-instruction { margin-bottom: 14px; padding: 11px 12px; border-left: 2px solid #d5aa66; color: #ddcfba; background: rgba(213,170,102,.07); font-size: 11px; line-height: 1.6; }
+.method-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+.method-grid button { min-height: 34px; padding: 7px; border: 1px solid rgba(235,215,181,.12); border-radius: 8px; color: #b9ac99; background: rgba(255,255,255,.035); cursor: pointer; font-size: 10px; }
+.method-grid button:hover { border-color: rgba(224,181,111,.48); color: #f2d49e; }
+.method-grid button.used { border-color: rgba(224,181,111,.45); color: #e6bd78; background: rgba(224,181,111,.1); }
+.method-grid button.recommended { border-color: #f2ca87; color: #ffe7bb; background: rgba(224,181,111,.18); box-shadow: 0 0 0 3px rgba(224,181,111,.08); }
+.method-grid button:disabled { display: none; }
+.action-log { margin: -3px 0 14px; color: #938676; font-size: 9px; line-height: 1.7; }
+.result-name { display: block; margin-bottom: 5px; color: #f0c887; font: 500 18px "Songti SC", "SimSun", serif; }
+.result-card { margin: 0 0 14px; overflow: hidden; border: 1px solid rgba(224,181,111,.3); border-radius: 12px; background: rgba(224,181,111,.06); }
+.result-card img { display: block; width: 100%; height: 190px; object-fit: cover; background: #2b241d; }
+.result-card-copy { padding: 11px 12px 12px; }
+.result-card-copy span { display: block; margin-bottom: 4px; color: #b89b70; font-size: 9px; letter-spacing: .08em; }
+.result-card-copy strong { display: block; color: #f1c981; font: 500 18px "Songti SC", "SimSun", serif; }
+.result-card-copy p { margin: 5px 0 0; color: #c8baa6; font-size: 10px; line-height: 1.6; }
+.cook-panel.finished .cook-intro,
+.cook-panel.finished .guided-recipe,
+.cook-panel.finished .cook-nav,
+.cook-panel.finished .cook-section,
+.cook-panel.finished .cook-instruction,
+.cook-panel.finished .action-log { display: none; }
+.cook-panel.finished .result-card { margin-top: 2px; }
+.cook-panel.finished .result-card img { height: 230px; }
+.cooking-animation-status { position: fixed; z-index: 8; left: 50%; bottom: 38px; display: flex; align-items: center; gap: 10px; padding: 10px 15px; border: 1px solid rgba(239,200,133,.55); border-radius: 999px; color: #fff0d2; background: rgba(29,20,12,.9); box-shadow: 0 10px 30px rgba(0,0,0,.36); pointer-events: none; transform: translateX(-50%); backdrop-filter: blur(10px); }
+.cooking-animation-status span { width: 12px; height: 12px; border: 2px solid rgba(255,225,172,.28); border-top-color: #efc980; border-radius: 50%; animation: cooking-spin .7s linear infinite; }
+.cooking-animation-status strong { font-size: 11px; font-weight: 500; letter-spacing: .08em; }
+@keyframes cooking-spin { to { transform: rotate(360deg); } }
+.step-track { display: flex; align-items: flex-start; gap: 4px; margin: 0 0 16px; }
+.step-node { position: relative; flex: 1; padding-top: 17px; color: #7f7365; font-size: 9px; text-align: center; }
+.step-node::before { content: ""; position: absolute; top: 2px; left: 50%; width: 9px; height: 9px; margin-left: -5px; border: 1px solid currentColor; border-radius: 50%; background: #1b1611; }
+.step-node:not(:last-child)::after { content: ""; position: absolute; top: 6px; left: calc(50% + 6px); width: calc(100% - 12px); height: 1px; background: rgba(235,215,181,.15); }
+.step-node.active, .step-node.done { color: #e0b56f; }
+.step-node.done::before { background: #e0b56f; }
+.cook-action { width: 100%; }
+.cook-action:disabled { opacity: .42; cursor: not-allowed; }
+.text-action { display: block; margin: 12px auto 0; border: 0; color: #a89a87; background: transparent; cursor: pointer; font-size: 10px; }
+.cook-complete { color: #f0c887; font: 500 17px "Songti SC", "SimSun", serif; }
+
+.loading { position: fixed; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center; gap: 16px; background: #17130f; transition: opacity .55s ease, visibility .55s; }
+.loading.done { opacity: 0; visibility: hidden; }
+.loading-mark { display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid #c99d5c; border-radius: 50%; color: #e0b56f; font: 600 21px "Songti SC", "SimSun", serif; }
+.loading strong, .loading span { display: block; }
+.loading strong { font: 500 16px "Songti SC", "SimSun", serif; }
+.loading span { margin-top: 4px; color: #9f917f; font-size: 11px; }
+
+.status { position: fixed; z-index: 5; right: 28px; bottom: 28px; display: flex; align-items: center; gap: 8px; color: #bfb3a1; font-size: 11px; }
+.dot { width: 7px; height: 7px; border-radius: 50%; background: #d19a56; box-shadow: 0 0 12px #d19a56; }
+.walk-hud { position: fixed; inset: 0; z-index: 6; pointer-events: none; }
+.walk-cook-card { position: absolute; left: 24px; top: 92px; width: min(310px, calc(100vw - 48px)); padding: 15px 16px; border: 1px solid rgba(231,187,114,.34); border-radius: 15px; background: linear-gradient(145deg, rgba(37,27,18,.9), rgba(17,13,9,.82)); box-shadow: 0 18px 50px rgba(0,0,0,.34); backdrop-filter: blur(16px); pointer-events: auto; }
+.walk-cook-head { display: flex; align-items: center; justify-content: space-between; color: #d9aa61; font-size: 9px; letter-spacing: .14em; }
+.walk-cook-head small { color: #948777; letter-spacing: .08em; }
+.walk-cook-card.collapsed { width: 190px; padding: 10px 12px; }
+.walk-cook-card.collapsed > :not(.walk-cook-head) { display: none; }
+.walk-cook-card.collapsed .walk-cook-head { gap: 8px; }
+.walk-cook-card > strong { display: block; margin-top: 8px; color: #f4d79f; font: 500 18px "Songti SC", "SimSun", serif; }
+.walk-cook-card p { margin: 7px 0 3px; color: #f5ead5; font-size: 12px; line-height: 1.5; }
+.walk-cook-card > small { color: #aa9c88; font-size: 10px; line-height: 1.55; }
+.walk-ingredient-checklist { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 11px; padding-top: 10px; border-top: 1px solid rgba(231,187,114,.16); }
+.walk-ingredient-item { display: inline-flex; align-items: center; gap: 5px; padding: 5px 8px; border: 1px solid rgba(231,187,114,.2); border-radius: 999px; color: #c4b6a3; background: rgba(255,255,255,.035); font-size: 10px; }
+.walk-ingredient-item::before { content: ""; width: 7px; height: 7px; border: 1px solid #88745a; border-radius: 50%; }
+.walk-ingredient-item.done { border-color: rgba(233,190,109,.56); color: #ffe3a8; background: rgba(222,165,74,.13); }
+.walk-ingredient-item.done::before { content: "✓"; display: grid; place-items: center; width: 13px; height: 13px; border: 0; color: #24170c; background: #e4b462; font-size: 9px; font-weight: 700; }
+.walk-finish-action { width: 100%; margin-top: 12px; padding: 10px 12px; border: 1px solid #f1ca83; border-radius: 9px; color: #24170c; background: #e4b568; cursor: pointer; pointer-events: auto; font-size: 11px; font-weight: 700; }
+.walk-finish-action:hover { background: #f3ce88; transform: translateY(-1px); }
+.walk-result-preview { display: grid; grid-template-columns: 72px 1fr; gap: 10px; align-items: center; margin-top: 12px; padding-top: 11px; border-top: 1px solid rgba(231,187,114,.18); }
+.walk-result-preview img { width: 72px; height: 58px; border-radius: 8px; object-fit: cover; background: #2b1c10; }
+.walk-result-preview span, .walk-result-preview strong, .walk-result-preview small { display: block; }
+.walk-result-preview span { color: #d5a85f; font-size: 8px; letter-spacing: .12em; }
+.walk-result-preview strong { margin-top: 3px; color: #ffe0a4; font: 500 14px "Songti SC", "SimSun", serif; }
+.walk-result-preview small { margin-top: 3px; color: #a99b87; font-size: 9px; }
+.walk-target { position: absolute; left: 50%; top: calc(50% + 22px); transform: translateX(-50%); padding: 7px 10px; border: 1px solid rgba(239,200,126,.58); border-radius: 999px; color: #fff0ce; background: rgba(30,21,13,.86); box-shadow: 0 8px 22px rgba(0,0,0,.32); font-size: 10px; white-space: nowrap; }
+.cook-panel.needs-choice { animation: guideChoiceNudge .58s ease both; }
+@keyframes guideChoiceNudge {
+  0%, 100% { box-shadow: 0 24px 70px rgba(0,0,0,.38); }
+  45% { box-shadow: 0 24px 70px rgba(0,0,0,.38), 0 0 0 3px rgba(231,187,114,.58); }
+}
+.walk-tip { position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%); white-space: nowrap; padding: 9px 13px; border: 1px solid rgba(235,215,181,.13); border-radius: 999px; color: #d9cdbc; background: rgba(18,14,10,.78); backdrop-filter: blur(12px); font-size: 10px; }
+.mobile-move-controls { display: none; }
+kbd { padding: 2px 5px; border: 1px solid rgba(255,255,255,.2); border-radius: 4px; color: #f5ead7; background: rgba(255,255,255,.08); font: inherit; }
+
+@media (max-width: 700px) {
+  .topbar { display: block; padding: max(12px, env(safe-area-inset-top)) 12px 44px; background: linear-gradient(180deg, rgba(12,9,7,.92) 0%, rgba(12,9,7,.5) 72%, transparent 100%); }
+  .brand span { font-size: 19px; }
+  .brand small { display: block; margin-top: 2px; font-size: 8px; }
+  .actions { position: absolute; top: calc(max(12px, env(safe-area-inset-top)) + 45px); left: 10px; right: 10px; flex-wrap: nowrap; justify-content: flex-start; gap: 6px; overflow-x: auto; padding: 0 2px 8px; scrollbar-width: none; }
+  .actions::-webkit-scrollbar { display: none; }
+  .button { flex: 0 0 auto; min-height: 40px; padding: 0 13px; font-size: 12px; }
+  #labelsBtn { display: none; }
+  #roofBtn { display: none; }
+  .guide { left: 10px; bottom: max(10px, env(safe-area-inset-bottom)); width: calc(100vw - 20px); padding: 14px; border-radius: 16px; }
+  .guide.collapsed { width: 142px; }
+  .guide h1 { margin: 5px 0; font-size: 19px; }
+  .guide p { font-size: 11px; line-height: 1.5; }
+  .hotspots { margin-top: 10px; }
+  .hotspots button { min-height: 44px; padding: 7px 4px; font-size: 11px; }
+  .detail { top: auto; right: 0; bottom: 0; width: 100vw; max-height: 72dvh; padding: 20px 16px max(18px, env(safe-area-inset-bottom)); border-radius: 20px 20px 0 0; }
+  .detail h2 { font-size: 23px; }
+  .detail-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .detail-gallery img, .detail-gallery.single img { height: 132px; }
+  .cook-panel { left: 0; top: auto; bottom: 0; width: 100vw; max-height: 74dvh; padding: 18px 15px max(18px, env(safe-area-inset-bottom)); border-radius: 20px 20px 0 0; }
+  .cook-panel.collapsed { left: 10px; bottom: max(10px, env(safe-area-inset-bottom)); width: 210px; padding: 11px 12px; border-radius: 14px; }
+  .cook-head h2 { font-size: 22px; }
+  .cook-intro { font-size: 11px; }
+  .goal-options { grid-template-columns: 1fr; }
+  .goal-options button { min-height: 52px; }
+  .cook-nav button, .next-step-action, .cook-action { min-height: 44px; }
+  .guide-progress { grid-template-columns: 1fr; }
+  .method-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .method-grid button { min-height: 44px; font-size: 11px; }
+  .immersive-entry { min-height: 60px; }
+  .walk-cook-card { left: 10px; top: 106px; width: min(280px, calc(100vw - 20px)); max-height: 38dvh; overflow-y: auto; padding: 12px 13px; border-radius: 13px; }
+  .walk-cook-card > strong { font-size: 16px; }
+  .walk-cook-card p { margin-top: 5px; font-size: 11px; }
+  .walk-ingredient-checklist { gap: 4px; margin-top: 8px; padding-top: 8px; }
+  .walk-ingredient-item { padding: 4px 7px; font-size: 9px; }
+  .walk-result-preview { grid-template-columns: 58px 1fr; }
+  .walk-result-preview img { width: 58px; height: 48px; }
+  .utensil-marker { min-height: 30px; padding: 5px 8px 5px 7px; }
+  .utensil-marker::before { width: 8px; height: 8px; box-shadow: 0 0 0 3px rgba(224,181,111,.18); }
+  .utensil-marker small { font-size: 9px; }
+  .work-step-marker { min-width: 138px; max-width: 168px; padding: 8px 9px; transform: translate(10px, calc(-100% - 14px)); }
+  .work-step-marker strong { font-size: 12px; }
+  .work-step-marker button { min-height: 40px; }
+  .cooking-animation-status { bottom: calc(92px + env(safe-area-inset-bottom)); max-width: calc(100vw - 24px); font-size: 10px; }
+  .status { display: none; }
+  .walk-tip { left: auto; right: 10px; bottom: max(14px, env(safe-area-inset-bottom)); max-width: calc(100vw - 124px); padding: 7px 9px; white-space: normal; text-align: center; transform: none; font-size: 9px; }
+  .mobile-move-controls { position: absolute; left: 12px; bottom: max(12px, env(safe-area-inset-bottom)); display: grid; grid-template-columns: repeat(3, 40px); grid-template-rows: repeat(2, 40px); gap: 4px; pointer-events: auto; touch-action: none; }
+  .mobile-move-controls button { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid rgba(244,211,154,.45); border-radius: 12px; color: #f7e5c4; background: rgba(30,21,14,.76); box-shadow: 0 5px 18px rgba(0,0,0,.22); backdrop-filter: blur(10px); touch-action: none; user-select: none; }
+  .mobile-move-controls button:first-child { grid-column: 2; }
+  .mobile-move-controls button:nth-child(2) { grid-column: 1; grid-row: 2; }
+  .mobile-move-controls button:nth-child(3) { grid-column: 2; grid-row: 2; }
+  .mobile-move-controls button:nth-child(4) { grid-column: 3; grid-row: 2; }
+  .mobile-move-controls button.pressed { color: #24170c; border-color: #f2cd88; background: #e3b568; transform: scale(.95); }
+  .loading { padding: 24px; }
+}
+
+@media (max-width: 900px) and (max-height: 600px) and (orientation: landscape) {
+  .topbar { padding: 8px 10px 30px; }
+  .brand small { display: none; }
+  .actions { top: 8px; left: 150px; }
+  .guide { left: 10px; bottom: 10px; width: 300px; padding: 12px; }
+  .guide p { display: none; }
+  .detail, .cook-panel { left: 10px; right: auto; bottom: 10px; width: min(390px, 46vw); max-height: calc(100dvh - 68px); border-radius: 16px; }
+  .walk-cook-card { top: 62px; max-height: calc(100dvh - 160px); }
+  .mobile-move-controls { transform: scale(.9); transform-origin: left bottom; }
+}
+
+@media (max-height: 820px) {
+  .cook-panel { top: 76px; max-height: calc(100vh - 88px); padding: 15px 18px; }
+  .cook-head h2 { margin-bottom: 9px; font-size: 21px; }
+  .cook-intro { margin-bottom: 9px; line-height: 1.5; }
+  .guided-recipe { margin-bottom: 9px; padding: 10px; }
+  .guide-progress { gap: 4px 8px; margin-top: 8px; }
+  .guide-step { line-height: 1.3; }
+  .next-step { margin-top: 8px; padding-top: 8px; }
+  .cook-nav, .cook-section { margin-bottom: 9px; }
+}
