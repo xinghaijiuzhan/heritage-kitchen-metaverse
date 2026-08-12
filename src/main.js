@@ -5,6 +5,8 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { PointerLockControls } from 'three/addons/controls/PointerLockControls.js';
 import './style.css?v=tangdishes8';
 
+const assetPath = path => `${import.meta.env.BASE_URL}${path.replace(/^\//, '')}`;
+
 await RAPIER.init();
 
 const canvas = document.querySelector('#scene');
@@ -1767,7 +1769,7 @@ function coverLegacyFloorNote() {
 }
 
 const loader = new GLTFLoader();
-loader.load('/models/heritage-kitchen-optimized.glb', gltf => {
+loader.load(assetPath('/models/heritage-kitchen-optimized.glb'), gltf => {
   model = gltf.scene;
   scene.add(model);
   model.traverse(object => {
@@ -2546,13 +2548,13 @@ function finishFreeCooking() {
   }
   const resultKey = activeGuideId || (did('soften') && did('shape') ? 'sushan' : did('fill') ? 'biluo' : 'hubing');
   const resultImages = {
-    hubing: '/images/result-hubing-reconstruction.png',
-    biluo: '/images/result-biluo-reconstruction.png',
-    sushan: '/images/result-sushan-reconstruction.png',
-    huaiyeLengtao: '/images/result-huaiye-lengtao.webp',
-    longfenggao: '/images/result-longfenggao.webp',
-    guangmingXiazhi: '/images/result-guangming-xiazhi.png',
-    congcuJi: '/images/result-congcu-ji.png'
+    hubing: assetPath('/images/result-hubing-reconstruction.png'),
+    biluo: assetPath('/images/result-biluo-reconstruction.png'),
+    sushan: assetPath('/images/result-sushan-reconstruction.png'),
+    huaiyeLengtao: assetPath('/images/result-huaiye-lengtao.webp'),
+    longfenggao: assetPath('/images/result-longfenggao.webp'),
+    guangmingXiazhi: assetPath('/images/result-guangming-xiazhi.png'),
+    congcuJi: assetPath('/images/result-congcu-ji.png')
   };
   document.querySelector('#cookTitle').textContent = name;
   document.querySelector('#resultImage').src = resultImages[resultKey];
