@@ -2156,7 +2156,15 @@ function showRecord(record, object) {
   document.querySelector('#detailEvidence').textContent = record.evidence;
   document.querySelector('#detailHistory').textContent = record.history;
   const gallery = document.querySelector('#detailGallery');
-  const referenceImages = record.images || (record.image ? [{ src: record.image, label: record.title, credit: record.credit, source: record.imageSource }] : []);
+  const referenceImages = (record.images || (record.image
+    ? [{ src: record.image, label: record.title, credit: record.credit, source: record.imageSource }]
+    : []
+  )).map(item => ({
+    ...item,
+    // Local public assets must include the GitHub Pages project base path;
+    // absolute https URLs are external source images and remain unchanged.
+    src: item.src.startsWith('/') ? assetPath(item.src) : item.src
+  }));
   gallery.replaceChildren();
   gallery.hidden = referenceImages.length === 0;
   gallery.classList.toggle('single', referenceImages.length === 1);
